@@ -4,6 +4,9 @@ on:
     branches: [main]
     workflows: [test]
     types: [completed]
+permissions:
+  contents: read
+
 jobs:
   main:
     if: github.event.workflow_run.conclusion == 'success'
@@ -15,10 +18,6 @@ jobs:
     container: node:lts-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
-        with:
-          node-version: "lts/*"
-          cache: npm
       - name: Build
         run: |
           apk add mdbook tar
